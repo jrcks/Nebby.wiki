@@ -27,7 +27,7 @@ The measurement scripts are located in `/scripts/` and get used by the test scri
 
 defines
 
-`output_dir = "../measurement"`
+`output_dir = "../measurements"`  
 `pcap_file = "test.pcap"`
 
 calls
@@ -40,12 +40,12 @@ then
 
 ---
 
-`simnet.sh<cca> <predelay> <postdelay> <bandwidth> <buffer_size> <link> <dump> <output_dir>`
+`simnet.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <link> <dump> <output_dir>`
 
 defines
 
-`trace_file = "../traces/bw.trace"`
-`bdp = (predelay + postdelay) * bandwith * buffer_size / 4`
+`trace_file = "../traces/bw.trace"`  
+`bdp = (predelay + postdelay) * bandwith * buffer_size / 4`  
 `aqm = "droptail"`
 
 calls
