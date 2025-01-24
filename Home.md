@@ -20,10 +20,18 @@ Nebby is set up in 2 phases:
 
 ## Measurement phase
 
-The measurement scripts are located in `/scripts/` and get used by the test scripts in `/scripts/test/`.
+The measurement scripts are located in `/scripts` and get used by the test scripts in `/scripts/test`.
+To start a new measurement call   
+`run_test.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <url>`.
+- `cca`: The congestion control algorithm is used as a descriptor for naming the output files or when using iperf3 in `client.sh`
+- `predelay`: The pre-delay in milliseconds
+- `postdelay`: The post-delay in milliseconds
+- `bandwidth`: The bandwidth of the bottleneck
+- `buffer_size`: The buffer size in BDP (Bandwidth-Delay Product)
+- `url`: The URL of the website to test
 
 ### Topology
-`run_test.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <file_name>`
+`run_test.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <url>`
 
 defines
 
@@ -32,7 +40,7 @@ defines
 
 calls
 
-`simnet.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <file_name> <pcap_file> <output_dir>`
+`simnet.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <url> <pcap_file> <output_dir>`
 
 then
 
@@ -40,7 +48,7 @@ then
 
 ---
 
-`simnet.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <link> <dump> <output_dir>`
+`simnet.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <url> <dump> <output_dir>`
 
 defines
 
@@ -50,7 +58,7 @@ defines
 
 calls
 
-`mm-delay` with `btl.sh <dump> <postdelay> <bdp> <aqm> <cca> <link> <output_dir>`
+`mm-delay` with `btl.sh <dump> <postdelay> <bdp> <aqm> <cca> <url> <output_dir>`
 
 ---
 
@@ -62,11 +70,11 @@ defines
 
 calls
 
-`mm-link` with `mm-delay` with `client.sh <cca> <link> <output_dir>`
+`mm-link` with `mm-delay` with `client.sh <cca> <url> <output_dir>`
 
 ---
 
-`client.sh <cca> <link> <output_dir>`
+`client.sh <cca> <url> <output_dir>`
 
 defines
 
