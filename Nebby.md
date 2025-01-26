@@ -1,5 +1,3 @@
-# Nebby
-
 Nebby is a measurement toolkit for identifying congestion control algorithms in the wild.
 
 ## Installing Nebby on Linux
