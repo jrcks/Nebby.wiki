@@ -12,16 +12,18 @@ cd Nebby
 
 ### Potential Bugs
 
-A Bug in matplotlib 3.10.0 causes the plot to crash: https://github.com/matplotlib/matplotlib/issues/29350
+A Bug in **matplotlib** 3.10.0 causes the plot to crash: https://github.com/matplotlib/matplotlib/issues/29350
 
 Fixes:
 - Fixed in matplotlib v3.10.1 (which is not yet released)
 - Fixed with pygobject >= 3.47.0 (which is not available on Ubuntu 22.04)
 - Workaround: pip install matplotlib==3.9.4
 
-Pickle:
+**scikit pickle**:  
 InconsistentVersionWarning: Trying to unpickle estimator [StandardScaler | GaussianNB] from version 1.1.0 when using version 1.6.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
 https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+
+> Also note that there are no supported ways to load a model trained with a different version of scikit-learn. While using [skops.io](https://skops.readthedocs.io/en/stable/modules/classes.html#module-skops.io), [joblib](https://joblib.readthedocs.io/en/latest/index.html#module-joblib), [pickle](https://docs.python.org/3/library/pickle.html#module-pickle), or [cloudpickle](https://github.com/cloudpipe/cloudpickle), models saved using one version of scikit-learn might load in other versions, however, this is entirely unsupported and inadvisable. It should also be kept in mind that operations performed on such data could give different and unexpected results, or even crash your Python process.
 
 ## How does Nebby function
 
