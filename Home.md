@@ -93,15 +93,18 @@ defines
 
 ## Analysis Phase
 
+### check_cc_file
+
 `python3 check_cc_file.py [file_path] [p]`
+
 p argument can take y/n :
     y means plot the bytes-in-flight graph, the fit graph and the error graph. 
     n mean plot nothing just output the result.
 
 Filename should be of the form `[algo]-[pre]-[post]-[bw]-[bf]-tcp.csv`
-  algo: algo-descriptor
-  pre: pre-ow-delay
-  post: post-ow-delay
-  bw: bottleneck linkspeed in Kbps (either 1000 or 200)
-  bf: Buffer size in BDP
-bdp is calculated from `(bw*2post*bf)/8`
+* algo: algo-descriptor
+* pre: pre-ow-delay
+* post: post-ow-delay
+* bw: bottleneck linkspeed in Kbps (either 1000 or 200)
+* bf: Buffer size in BDP
+* (bdp is calculated from `(bw*2post*bf)/8`)
