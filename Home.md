@@ -19,6 +19,10 @@ Fixes:
 - Fixed with pygobject >= 3.47.0 (which is not available on Ubuntu 22.04)
 - Workaround: pip install matplotlib==3.9.4
 
+Pickle:
+InconsistentVersionWarning: Trying to unpickle estimator [StandardScaler | GaussianNB] from version 1.1.0 when using version 1.6.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+
 ## How does Nebby function
 
 Nebby is set up in 2 phases:
@@ -89,4 +93,15 @@ defines
 
 ## Analysis Phase
 
-TODO!
+`python3 check_cc_file.py [file_path] [p]`
+p argument can take y/n :
+    y means plot the bytes-in-flight graph, the fit graph and the error graph. 
+    n mean plot nothing just output the result.
+
+Filename should be of the form `[algo]-[pre]-[post]-[bw]-[bf]-tcp.csv`
+  algo: algo-descriptor
+  pre: pre-ow-delay
+  post: post-ow-delay
+  bw: bottleneck linkspeed in Kbps (either 1000 or 200)
+  bf: Buffer size in BDP
+bdp is calculated from `(bw*2post*bf)/8`
