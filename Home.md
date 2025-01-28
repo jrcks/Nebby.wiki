@@ -95,6 +95,20 @@ defines
 
 ## Analysis Phase
 
+### Model training?
+
+analysis/final contains pickle estimator models (see Potential Bugs section above).  
+Which are required by `analysis/final/check_cc_file.py`. 
+
+These are likely created using:
+`analysis/run-lakshay.py`:  
+For training the model on train and saving the parameters of the model
+```
+run-lakshay.py -t output_file folder_name
+```
+
+Maybe also `analysis/webiste/train_model.py` and/or `analysis/webiste/define_cc_degree.py`.
+
 ### check_cc_file
 
 `python3 check_cc_file.py [file_path] [p]`
