@@ -10,6 +10,15 @@ cd Nebby
 ./install.sh
 ```
 
+### Potential Bugs
+
+A Bug in matplotlib 3.10.0 causes the plot to crash: https://github.com/matplotlib/matplotlib/issues/29350
+
+Fixes:
+- Fixed in matplotlib v3.10.1 (which is not yet released)
+- Fixed with pygobject >= 3.47.0 (which is not available on Ubuntu 22.04)
+- Workaround: pip install matplotlib==3.9.4
+
 ## How does Nebby function
 
 Nebby is set up in 2 phases:
