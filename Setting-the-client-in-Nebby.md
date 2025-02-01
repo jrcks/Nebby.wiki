@@ -1,0 +1,73 @@
+# Setting the client in Nebby
+The client is set using the `/scripts/client.sh` and is the first step in using Nebby.
+To use a client you simply have to comment it in while commenting the old client.
+
+The scripts gets called from `btl.sh` using `mm-link` and `mm-delay`. It passes three arguments:
+1. The congestion control algorithm,
+2. The URL and
+3. The logging output directory path.
+
+Currently there are four different clients to choose from.
+
+## iPerf3 client
+The iPerf3 client uses to following command to make a connection and retrieve data:
+```bash
+iperf3 -c <URL> -p 2500 -C <cca> -t 60 -R --connect-timeout 2000 -M 100
+```
+
+## Wget client
+The wget client can be used in two different ways:
+1. Without logging, if the `wget_output` in `client.sh` variable is set,
+2. With logging, if the `wget_output` in `client.sh` variable is not set.
+
+Either way the downloaded data will be written into `<output_dir>/index.html`.
+
+### Wget client with logging
+When the `wget_output` variable is set, the output of wget gets logged into this file using the following command:
+```bash
+wget -U Mozilla --tries=1 --timeout=30 <URL> -O "$output_dir/index.html" &>> <wget_output>
+```
+
+### Wget client without logging
+When the `wget_output` variable is not set, wget gets the data using the following command:
+```bash
+wget -U Mozilla --tries=1 --timeout=30 <URL> -O "$output_dir/index.html"
+```
+
+## Selenium client
+TODO: The selenium client is called using the following command:
+```bash
+python3 ../selenium/chrome/spotify.py "$name"
+```
+
+## Custom clients
+The custom clients are located in the `/custom_clients/` folder and consist of two pairs of clients:
+1. The server and client script and
+2. The sender and receiver script.
+
+Please note that you can only use on pair of scripts and only use them together!
+To use them uncomment the whole block, consisting of changing into the `/custom_clients/` directory, compiling the code, running it and changing back.
+
+When using the server and client, the congestion control algorithm is set on the server and thus the test script `run_test.sh` can only measure one congestion control algorithm. If you want to measure multiple congestion control algorithms you should use the sender and receiver.
+
+### Server and client
+The server code is a static TCP server running on port `8081` by default. It also logs the TCP statistics into `stats.csv` after each connection.
+It accepts the following optional arguments:
+1. The file to read data from and serve to the client, (`./index.html` by default)
+2. The congestion control algorithm to use. (`cubic` by default)
+
+The client is a TCP client connecting to the server on port `8081` by default. It also saves the received data into a file (`/dev/null` by default).
+It accepts the following optional arguments:
+1. The destination IP address to connect to, (`127.0.0.1` by default)
+2. The number of connections to make. (`1` by default)
+
+### Sender and receiver
+The sender is a static TCP sender sending data on port `8081` by default. It also logs the TCP statistics into `stats.csv` of each connection it sends data on.
+It accepts the following optional arguments:
+1. The destination IP address to connect to, (`127.0.0.1` by default)
+2. The congestion control algorithm to use, (`cubic` by default)
+3. The file to read data from and serve to the client, (`./index.html` by default)
+4. The number of connections to make. (`1` by default)
+
+The receiver is a TCP client connecting to the sender on port `8081` by default. It also saves the received data into a file (`/dev/null` by default).
+The receiver does not accept any arguments and should be run on a remote server as the test script uses the sender to measure the connection.
