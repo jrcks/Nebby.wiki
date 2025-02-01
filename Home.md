@@ -5,7 +5,7 @@ Nebby is a measurement toolkit for identifying congestion control algorithms in 
 Nebby can be installed by running the following commands:
 
 ```sh
-git clone --recurse-submodules git@github.com:jrcks/Nebby.git
+git clone --recurse-submodules https://github.com/jrcks/Nebby.git
 cd Nebby
 ./install.sh
 ```
@@ -57,7 +57,7 @@ calls
 
 then
 
-`<pcap_file>`gets converted to `<output_dir>/<cca>-{tcp|udp}.csv`
+`<pcap_file>`gets converted to `<output_dir>/<cca>-<predelay>-<postdelay>-<bandwidth>-<buffer_size>-{tcp|udp}.csv`
 
 ---
 
@@ -122,5 +122,4 @@ Filename should be of the form `[algo]-[pre]-[post]-[bw]-[bf]-tcp.csv`
 * pre: pre-ow-delay
 * post: post-ow-delay
 * bw: bottleneck linkspeed in Kbps (either 1000 or 200)
-* bf: Buffer size in BDP
-* (bdp is calculated from `(bw*2post*bf)/8`)
+* bf: Buffer size in BDP (where `BDP = (bw * 2 post * bf) /8`)
