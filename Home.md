@@ -70,7 +70,7 @@ then
 
 defines
 
-`trace_file = "../traces/bw.trace"`
+`trace_file = "<output_dir>/bw.trace"`
 
 calls
 
