@@ -48,30 +48,21 @@ To start a new measurement call
 
 defines
 
+`delete_pcap_after_conversion = True`   
+`disable_SACK = False`   
+`aqm = "droptail"`   
+`bdp = (<predelay> + <postdelay) * <bandwith> * <buffer_size> / 4`  
 `output_dir = "../measurements"`  
-`pcap_file = "test.pcap"`
-
-calls
-
-`simnet.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <url> <pcap_file> <output_dir>`
-
-then
-
-`<pcap_file>`gets converted to `<output_dir>/<cca>-<predelay>-<postdelay>-<bandwidth>-<buffer_size>-{tcp|udp}.csv`
-
----
-
-`simnet.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <url> <dump> <output_dir>`
-
-defines
-
-`trace_file = "../traces/bw.trace"`  
-`bdp = (predelay + postdelay) * bandwith * buffer_size / 4`  
-`aqm = "droptail"`
+`pcap_file = "<output_dir>/test.pcap"`   
+`trace_file = "<output_dir>/bw.trace"`  
 
 calls
 
 `mm-delay` with `btl.sh <dump> <postdelay> <bdp> <aqm> <cca> <url> <output_dir>`
+
+then
+
+`<pcap_file>` gets converted to `<output_dir>/<cca>-<predelay>-<postdelay>-<bandwidth>-<buffer_size>-{tcp|udp}.csv`
 
 ---
 
