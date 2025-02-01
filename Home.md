@@ -39,9 +39,9 @@ To start a new measurement call
 - `cca`: The congestion control algorithm is used as a descriptor for naming the output files or when using iperf3 in `client.sh`
 - `predelay`: The pre-delay in milliseconds
 - `postdelay`: The post-delay in milliseconds
-- `bandwidth`: The bandwidth of the bottleneck
+- `bandwidth`: The bandwidth of the bottleneck in Kbps
 - `buffer_size`: The buffer size in BDP (Bandwidth-Delay Product)
-- `url`: The URL of the website to test
+- `url`: The URL or IP of the website or server to test
 
 ### Topology
 `run_test.sh <cca> <predelay> <postdelay> <bandwidth> <buffer_size> <url>`
