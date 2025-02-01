@@ -48,6 +48,22 @@ The custom clients are located in the `/custom_clients/` folder and consist of t
 Please note that you can only use on pair of scripts and only use them together!
 To use them uncomment the whole block, consisting of changing into the `/custom_clients/` directory, compiling the code, running it and changing back.
 
+The client expects the server to run at `<URL>` port `8081` by default and gets compiled and run using the following commands:
+```bash
+cd ../custom_clients
+gcc ./client.c -o ./client -lpthread
+sudo ./client <URL> 1
+cd - 1> /dev/null
+```
+
+The sender expects the receiver to run at `<URL>` port `8081` by default and gets compiled and run using the following commands:
+```bash
+cd ../custom_clients
+gcc ./sender.c -o ./sender -lpthread
+sudo ./sender <URL> <cca> "./websites/index.html"
+cd - 1>/dev/null
+```
+
 When using the server and client, the congestion control algorithm is set on the server and thus the test script `run_test.sh` can only measure one congestion control algorithm. If you want to measure multiple congestion control algorithms you should use the sender and receiver.
 
 ### Server and client
