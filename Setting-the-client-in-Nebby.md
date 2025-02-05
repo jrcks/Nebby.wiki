@@ -15,6 +15,12 @@ The iPerf3 client uses to following command to make a connection and retrieve da
 iperf3 -c <URL> -p 2500 -C <cca> -t 60 -R --connect-timeout 2000 -M 100
 ```
 
+### iPerf3 server
+For the iPerf3 client, a corresponding target server has to be running the following command:
+```bash
+iperf3 -s -p 2500
+```
+
 ## Wget client
 The wget client can be used in two different ways:
 1. Without logging, if the `wget_output` in `client.sh` variable is set,
