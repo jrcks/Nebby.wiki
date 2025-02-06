@@ -21,6 +21,13 @@ For the iPerf3 client, a corresponding target server has to be running the follo
 iperf3 -s -p 2500
 ```
 
+Issues:  
+- Most CCAs fail to be activated
+  - `iperf3: error - unable to set TCP_CONGESTION: Supplied congestion control algorithm not supported on this host`
+  - Even running the server as sudo does not help.
+
+If a given CCA is not available, the data transfer is aborted.
+
 ## Wget client
 The wget client can be used in two different ways:
 1. Without logging, if the `wget_output` in `client.sh` variable is set,
@@ -82,6 +89,9 @@ The client is a TCP client connecting to the server on port `8081` by default. I
 It accepts the following optional arguments:
 1. The destination IP address to connect to, (`127.0.0.1` by default)
 2. The number of connections to make. (`1` by default)
+
+Note: *Most CCAs require `sudo` permissions to be activated*
+If a given CCA cannot be activated, an error `Congestion control algorithm failure: Operation not permitted` is emitted once a client connects and the default CCA (CUBIC) is used instead.
 
 ### Sender and receiver
 The sender is a static TCP sender sending data on port `8081` by default. It also logs the TCP statistics into `stats.csv` of each connection it sends data on.
