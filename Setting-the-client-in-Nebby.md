@@ -90,7 +90,7 @@ It accepts the following optional arguments:
 1. The destination IP address to connect to, (`127.0.0.1` by default)
 2. The number of connections to make. (`1` by default)
 
-Note: *Most CCAs require `sudo` permissions to be activated*
+Note: **Most CCAs require `sudo` permissions to be activated**
 If a given CCA cannot be activated, an error `Congestion control algorithm failure: Operation not permitted` is emitted once a client connects and the default CCA (CUBIC) is used instead.
 
 ### Sender and receiver
