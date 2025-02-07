@@ -9,24 +9,36 @@ The scripts gets called from `btl.sh` using `mm-link` and `mm-delay`. It passes 
 
 Currently there are four different clients to choose from.
 
-## iPerf3 client
+## iPerf3 client and server
 The iPerf3 client uses to following command to make a connection and retrieve data:
 ```bash
-iperf3 -c <URL> -p 2500 -C <cca> -t 60 -R --connect-timeout 2000 -M 100
+iperf3 -c <URL> -p 8081 -R -C <cca> -t 60 -M 100
 ```
+iPerf3 is configured with the following [parameters](https://iperf.fr/iperf-doc.php#3doc):
+- `-c` - Run in client mode and connect to `<URL>`,
+- `-p` - Connect to port `8081`,
+- `-R` - Run in reverse mode i.e. the server sends and the client receives data,
+- `-C` - Set the congestion control algorithm to use to `<cca>`,
+- `-t` - Transmit for 60 seconds,
+- `-M` - Set the TCP maximum segment size (MSS) to 100.
 
-### iPerf3 server
-For the iPerf3 client, a corresponding target server has to be running the following command:
+A corresponding target server has to be running on port `8081` using the following command:
 ```bash
-iperf3 -s -p 2500
+iperf3 -s -p 8081
 ```
 
-Issues:  
-- Most CCAs fail to be activated
-  - `iperf3: error - unable to set TCP_CONGESTION: Supplied congestion control algorithm not supported on this host`
-  - Even running the server as sudo does not help.
+You must allow the congestion control algorithm, e.g. by activating it at least once, before using it with iPerf or else you may get the error message `iperf3: error - unable to set TCP_CONGESTION: Supplied congestion control algorithm not supported on this host`. 
+Use the following command to list all allowed congestion control algorithms:
+```bash
+sysctl -n net.ipv4.tcp_allowed_congestion_control
+```
+To allow a congestion control algorithm in Ubuntu you can use `sysctl` with the following command:
+```bash
+sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
+```
+It is recommended to use the `loadCCAs.sh` script to load all available congestion control algorithms and activate them before using Nebby.
 
-If a given CCA is not available, the data transfer is aborted.
+If a given congestion control algorithm is not available, the data transfer is aborted.
 
 ## Wget client
 The wget client can be used in two different ways:
